@@ -110,7 +110,7 @@ test("uses the requested skills and filtered public profiles", () => {
 });
 
 test("retains the analyzer project and uses the owner's simple PDF download label", () => {
-  assert.equal(projects.length, 4);
+  assert.equal(projects.length, 7);
   const analyzer = projects.find((project) => project.id === "linkedin-profile-analyzer");
   assert.ok(analyzer);
   assert.equal(analyzer.links[0].href, "https://github.com/Sonupatel15/Linkedin-Profile-Scrapper");
@@ -126,4 +126,36 @@ test("retains the analyzer project and uses the owner's simple PDF download labe
   assert.ok(socialLinks.some((link) => link.href === "https://medium.com/@sonupatelal"));
   assert.equal(resume.downloadLabel, "Download PDF");
   assert.ok(!Object.hasOwn(resume, "versionNote"));
+});
+
+test("includes the Yuva Brigade, OrgFlow, and Indic Thought Forum projects with verified links", () => {
+  const yuvaBrigade = projects.find((project) => project.id === "yuva-brigade-question-bank");
+  assert.ok(yuvaBrigade);
+  assert.ok(
+    yuvaBrigade.technologies.includes("Cloudflare D1") &&
+      yuvaBrigade.technologies.includes("Cloudflare R2"),
+  );
+  assert.deepEqual(
+    yuvaBrigade.links.map((link) => [link.label, link.href, link.icon]),
+    [
+      ["Repository", "https://github.com/Sonupatel15/yuva-brigade-question-bank", "github"],
+      ["Live preview", "https://qp-platform.sonupatel.workers.dev", "link"],
+    ],
+  );
+
+  const orgflow = projects.find((project) => project.id === "orgflow");
+  assert.ok(orgflow);
+  assert.match(orgflow.summary, /Excalidraw or Miro/);
+  assert.ok(orgflow.technologies.includes("React Flow") && orgflow.technologies.includes("Three.js"));
+  assert.deepEqual(orgflow.links, []);
+
+  const indicThoughtForum = projects.find((project) => project.id === "indic-thought-forum");
+  assert.ok(indicThoughtForum);
+  assert.deepEqual(
+    indicThoughtForum.links.map((link) => [link.label, link.href, link.icon]),
+    [
+      ["Repository", "https://github.com/Sonupatel15/indic-thought-forum", "github"],
+      ["Live preview", "https://indic-thought-forum.sonupatel.workers.dev", "link"],
+    ],
+  );
 });

@@ -22,7 +22,7 @@ type Project = {
   problem?: string;
   note?: string;
   collaboration?: string;
-  links: { label: string; href: string }[];
+  links: { label: string; href: string; icon?: "github" | "link" }[];
 };
 
 type SocialLink = {
@@ -221,6 +221,101 @@ export const journalMilestones: JournalMilestone[] = [
 ].sort((a, b) => b.date.value.localeCompare(a.date.value));
 
 export const projects: Project[] = [
+  {
+    id: "yuva-brigade-question-bank",
+    title: "Yuva Brigade question paper platform",
+    category: "Full-stack web app",
+    period: "Nov to Dec 2026",
+    summary:
+      "A Next.js and Hono web platform for managing multilingual question banks, generating multi-set exam papers, and running online tests.",
+    problem:
+      "Combine bulk question imports, multi-set PDF and DOCX paper generation, and timed online testing on one same-origin platform.",
+    technologies: [
+      "TypeScript",
+      "Next.js",
+      "Hono",
+      "SQLite",
+      "Cloudflare Workers",
+      "Cloudflare D1",
+      "Cloudflare R2",
+      "OpenNext",
+      "Zod",
+    ],
+    details: [
+      "Designed a port-adapter Hono API sharing one codebase and ordered SQL migration history across local Node.js SQLite and Cloudflare Workers with Cloudflare D1 and Cloudflare R2.",
+      "Implemented Ed25519 JWT cookie authentication with CSRF header guards, Zod request validation, transactional writes, optimistic locking with version conflict detection, and audit logging.",
+      "Built client-side PDF, DOCX, and ZIP export pipelines with pdfmake, docx, and JSZip sharing layout and branding models with the server for up to 100 shuffled paper sets.",
+      "Added bulk Excel and CSV ingestion with script-based language detection, question versioning, snapshotted paper items, and Cloudflare cron jobs for timed session sweeps and grading.",
+    ],
+    links: [
+      {
+        label: "Repository",
+        href: "https://github.com/Sonupatel15/yuva-brigade-question-bank",
+        icon: "github",
+      },
+      {
+        label: "Live preview",
+        href: "https://qp-platform.sonupatel.workers.dev",
+        icon: "link",
+      },
+    ],
+  },
+  {
+    id: "orgflow",
+    title: "OrgFlow",
+    category: "Visual canvas editor",
+    period: "Dec 2026",
+    summary:
+      "A collaborative 2D and 3D visual canvas and graph editor, similar to Excalidraw or Miro, for building interactive diagrams and guided presentations.",
+    problem:
+      "Give end users a fast visual workspace to draw, organize, share, and present connected diagrams live in the browser.",
+    technologies: ["TypeScript", "React", "React Flow", "Three.js", "Zustand", "Express", "SQLite", "Zod"],
+    details: [
+      "Structured a pnpm monorepo with a React, Vite, and Zustand client, an Express and better-sqlite3 API in WAL mode with foreign-key cascades, and shared Zod schemas.",
+      "Built a 2D React Flow canvas with dagre auto-layout, custom node and edge editors, snapshot-based undo and redo, filtering, focus mode, and upstream path highlighting.",
+      "Implemented a debounced graph-diff sync engine that computes minimal ordered node and edge REST patches and reconciles live multi-tab edits over Server-Sent Events.",
+      "Added a lazy-loaded Three.js and react-force-graph-3d view, step-by-step fullscreen story presentations, view-only share links, and JSON, PNG, and SVG exports.",
+    ],
+    links: [],
+  },
+  {
+    id: "indic-thought-forum",
+    title: "Indic Thought Forum",
+    category: "Web platform",
+    period: "Nov 2026",
+    summary:
+      "A responsive public web platform for Indic Thought Forum featuring an event calendar, Sankalpa tracker, media archive, and photo gallery.",
+    problem:
+      "Deliver fast, accessible, pre-rendered pages for community events, initiatives, podcasts, and membership enquiries.",
+    technologies: [
+      "TypeScript",
+      "Next.js",
+      "React",
+      "Cloudflare Workers",
+      "OpenNext",
+      "Leaflet",
+      "Playwright",
+      "axe-core",
+    ],
+    details: [
+      "Engineered pre-rendered Next.js App Router routes deployed to Cloudflare Workers via OpenNext, with canonical metadata, sitemap, robots, and backward-compatible alias routes.",
+      "Configured strict Content Security Policy and security headers, self-hosted variable fonts, responsive WebP asset pipelines via Sharp, and click-to-load YouTube embeds with no pre-opt-in third-party requests.",
+      "Built interactive day, month, and year calendar views, a Leaflet OpenStreetMap venue map with fallback handling, a keyboard-accessible gallery modal, and a validated enquiry form.",
+      "Automated cross-browser Playwright and axe-core accessibility verification across Chromium, Firefox, and WebKit profiles from 320 to 3840 px viewports.",
+    ],
+    links: [
+      {
+        label: "Repository",
+        href: "https://github.com/Sonupatel15/indic-thought-forum",
+        icon: "github",
+      },
+      {
+        label: "Live preview",
+        href: "https://indic-thought-forum.sonupatel.workers.dev",
+        icon: "link",
+      },
+    ],
+  },
   {
     id: "linkedin-profile-analyzer",
     title: "LinkedIn profile scraper and analyzer",
