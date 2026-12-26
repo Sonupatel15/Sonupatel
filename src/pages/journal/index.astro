@@ -1,18 +1,36 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import BookShelf from "@/components/BookShelf.astro";
 import Icon from "@/components/Icon.astro";
+import { booksRead, currentlyReadingBooks } from "@/content/books";
 import { journalMilestones } from "@/content/profile";
 import { formatPostDate, getPublishedEntries } from "@/lib/posts";
 
 const entries = await getPublishedEntries("journal");
 ---
 
-<BaseLayout title="Journal" description="Milestones and personal writing by Sonupatel A L.">
+<BaseLayout title="Journal" description="Books, reading progress, milestones, and personal writing by Sonupatel A L.">
   <main class="page container" id="main-content" tabindex="-1">
     <header class="page-header prose">
       <h1>Journal</h1>
     </header>
-    <section aria-labelledby="highlights-title">
+
+    <BookShelf
+      id="books-read-title"
+      eyebrow="Reading list"
+      title="Books Read"
+      books={booksRead}
+    />
+
+    <BookShelf
+      id="currently-reading-title"
+      eyebrow="In progress"
+      title="Currently Reading"
+      books={currentlyReadingBooks}
+      bordered={true}
+    />
+
+    <section class="content-section" aria-labelledby="highlights-title">
       <h2 id="highlights-title">Milestones</h2>
       <ol class="highlights-list">
         {journalMilestones.map((highlight) => (

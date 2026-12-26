@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, relative } from "node:path";
 import { gzipSync } from "node:zlib";
+import { books } from "../src/content/books.ts";
 import { footerSocialLinks, journalMilestones, resume } from "../src/content/profile.ts";
 
 function javascriptAssets(directory) {
@@ -50,7 +51,28 @@ for (const route of routes) {
   );
   if (route === "projects") assert.doesNotMatch(html, /No public repository is linked/);
   if (route === "journal") {
-    assert.doesNotMatch(html, /Beyond the profile|Milestones from my work, education and writing|Published: Personal Finance Guide/);
+    assert.doesNotMatch(html, /Beyond the profile|Milestones from my work, education and writing|Published: Personal Finance Guide|Reading Statistics/);
+    const sectionIds = [
+      "books-read-title",
+      "currently-reading-title",
+      "highlights-title",
+    ];
+    let previousSection = -1;
+    for (const id of sectionIds) {
+      const position = html.indexOf(`id="${id}"`);
+      assert.ok(position > previousSection, `Missing or out-of-order Journal section: ${id}`);
+      previousSection = position;
+    }
+    for (const book of books) {
+      assert.ok(
+        html.includes(`href="/journal/books/${book.id}/"`),
+        `Missing book card link on Journal page: ${book.id}`,
+      );
+      assert.ok(
+        existsSync(join("out", "journal", "books", book.id, "index.html")),
+        `Missing static book detail page: /journal/books/${book.id}/`,
+      );
+    }
     let previous = -1;
     for (const milestone of journalMilestones) {
       const position = html.indexOf(`id="${milestone.id}"`);

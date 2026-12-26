@@ -1,0 +1,46 @@
+---
+import type { Book } from "@/content/books";
+
+interface Props {
+  book: Pick<Book, "title" | "author" | "cover">;
+  size?: "card" | "detail";
+}
+
+const { book, size = "card" }: Props = Astro.props;
+const width = size === "detail" ? 220 : 260;
+const height = size === "detail" ? 330 : 390;
+---
+
+<div class={`book-cover book-cover--${size}`}>
+  <div class="book-cover-fallback" hidden={Boolean(book.cover)} data-book-cover-fallback>
+    <span class="book-cover-fallback-title">{book.title}</span>
+    <span class="book-cover-fallback-author">{book.author}</span>
+  </div>
+  {book.cover && (
+    <img
+      src={book.cover.src}
+      alt={book.cover.alt}
+      width={width}
+      height={height}
+      loading="lazy"
+      decoding="async"
+      referrerpolicy="no-referrer"
+      data-book-cover
+    />
+  )}
+</div>
+
+<script>
+  for (const image of document.querySelectorAll<HTMLImageElement>("img[data-book-cover]")) {
+    const showFallback = () => {
+      image.hidden = true;
+      const fallback = image.parentElement?.querySelector<HTMLElement>("[data-book-cover-fallback]");
+      if (fallback) fallback.hidden = false;
+    };
+    if (image.complete && image.naturalWidth === 0) {
+      showFallback();
+    } else {
+      image.addEventListener("error", showFallback, { once: true });
+    }
+  }
+</script>

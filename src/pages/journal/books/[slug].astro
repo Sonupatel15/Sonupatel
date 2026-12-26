@@ -1,0 +1,180 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import BookCover from "@/components/BookCover.astro";
+import {
+  books,
+  clampProgressPercent,
+  formatBookStatus,
+  formatReadingDates,
+} from "@/content/books";
+
+export const getStaticPaths = (() =>
+  books.map((book, index) => ({
+    params: { slug: book.id },
+    props: {
+      book,
+      previousBook: index > 0 ? books[index - 1] ?? null : null,
+      nextBook: index < books.length - 1 ? books[index + 1] ?? null : null,
+    },
+  }))) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { book, previousBook, nextBook } = Astro.props;
+const statusLabel = formatBookStatus(book.status);
+const readingDates = formatReadingDates(book);
+const progressPercent = book.status === "reading"
+  ? clampProgressPercent(book.progress?.percent)
+  : null;
+const description = `${book.title} by ${book.author}. ${statusLabel} in Sonupatel A L's reading journal.`;
+---
+
+<BaseLayout title={book.title} description={description}>
+  <main class="page container" id="main-content" tabindex="-1">
+    <nav class="book-back-nav" aria-label="Journal navigation">
+      <a class="social-action" href="/journal/">Back to Journal</a>
+    </nav>
+
+    <article class="book-detail">
+      <header class="book-detail-header">
+        <div class="book-detail-cover-col">
+          <BookCover book={book} size="detail" />
+        </div>
+        <div class="book-detail-info">
+          <div class="book-card-meta">
+            <span class={`book-status book-status--${book.status}`}>{statusLabel}</span>
+            {readingDates && <span class="meta">{readingDates}</span>}
+          </div>
+          <h1>{book.title}</h1>
+          <p class="lead book-detail-author">by {book.author}</p>
+
+          {book.topics.length > 0 && (
+            <ul class="tag-list book-detail-topics" aria-label={`Topics in ${book.title}`}>
+              {book.topics.map((topic) => <li>{topic}</li>)}
+            </ul>
+          )}
+
+          {book.status === "reading" && (
+            <div class="book-tracker">
+              <div class="book-progress">
+                <div class="book-progress-header">
+                  <span class="meta">Reading progress</span>
+                  <span class="meta">
+                    {progressPercent !== null
+                      ? `${progressPercent}%${book.progress?.label ? ` (${book.progress.label})` : ""}`
+                      : book.progress?.label ?? "In progress"}
+                  </span>
+                </div>
+                <div
+                  class="book-progress-track"
+                  role="progressbar"
+                  aria-label={`Reading progress for ${book.title}`}
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow={progressPercent ?? undefined}
+                >
+                  <div
+                    class={`book-progress-fill${progressPercent === null ? " book-progress-fill--indeterminate" : ""}`}
+                    style={progressPercent !== null ? `width: ${progressPercent}%` : undefined}
+                  />
+                </div>
+              </div>
+              <dl class="book-tracker-details">
+                <div>
+                  <dt class="meta">Current section</dt>
+                  <dd>{book.currentChapter?.trim() || "Not recorded yet"}</dd>
+                </div>
+                <div>
+                  <dt class="meta">Reading focus</dt>
+                  <dd>{book.readingGoal?.trim() || "Not recorded yet"}</dd>
+                </div>
+              </dl>
+            </div>
+          )}
+        </div>
+      </header>
+
+      <section class="book-detail-section" aria-labelledby="book-summary-title">
+        <div class="book-detail-section-heading">
+          <p class="eyebrow">Overview</p>
+          <h2 id="book-summary-title">Book summary</h2>
+        </div>
+        <div class="book-detail-section-body">
+          {book.summary?.trim() ? (
+            <p>{book.summary}</p>
+          ) : (
+            <p class="meta">Summary not added yet.</p>
+          )}
+        </div>
+      </section>
+
+      <section class="book-detail-section" aria-labelledby="book-concepts-title">
+        <div class="book-detail-section-heading">
+          <p class="eyebrow">Reference notes</p>
+          <h2 id="book-concepts-title">Key concepts</h2>
+          <p class="meta">{book.concepts.length} {book.concepts.length === 1 ? "topic" : "topics"}</p>
+        </div>
+        <div class="book-detail-section-body">
+          {book.concepts.length > 0 ? (
+            <ul class="bullet-list book-concept-list">
+              {book.concepts.map((concept) => (
+                <li>
+                  <strong>{concept.title}:</strong> {concept.detail}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p class="meta">Key concepts not added yet.</p>
+          )}
+        </div>
+      </section>
+
+      {book.quotes.length > 0 && (
+        <section class="book-detail-section" aria-labelledby="book-quotes-title">
+          <div class="book-detail-section-heading">
+            <p class="eyebrow">Highlights</p>
+            <h2 id="book-quotes-title">Quotes</h2>
+          </div>
+          <div class="book-detail-section-body">
+            <div class="book-quotes">
+              {book.quotes.map((quote) => (
+                <blockquote class="book-quote">
+                  <p>"{quote}"</p>
+                </blockquote>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section class="book-detail-section" aria-labelledby="book-notes-title">
+        <div class="book-detail-section-heading">
+          <p class="eyebrow">Reflections</p>
+          <h2 id="book-notes-title">Personal notes</h2>
+        </div>
+        <div class="book-detail-section-body">
+          {book.notes?.trim() ? (
+            <p>{book.notes}</p>
+          ) : (
+            <p class="meta">Personal notes not added yet.</p>
+          )}
+        </div>
+      </section>
+
+      {(previousBook || nextBook) && (
+        <nav class="book-detail-nav" aria-label="Other books in reading list">
+          {previousBook ? (
+            <a class="social-action" href={`/journal/books/${previousBook.id}/`}>
+              Previous: {previousBook.title}
+            </a>
+          ) : <span />}
+          {nextBook && (
+            <a class="social-action" href={`/journal/books/${nextBook.id}/`}>
+              Next: {nextBook.title}
+            </a>
+          )}
+        </nav>
+      )}
+    </article>
+  </main>
+</BaseLayout>

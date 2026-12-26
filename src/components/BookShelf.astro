@@ -1,0 +1,104 @@
+---
+import BookCard from "@/components/BookCard.astro";
+import type { Book } from "@/content/books";
+
+interface Props {
+  id: string;
+  eyebrow: string;
+  title: string;
+  books: readonly Book[];
+  bordered?: boolean;
+}
+
+const {
+  id,
+  eyebrow,
+  title,
+  books,
+  bordered = false,
+}: Props = Astro.props;
+const gridId = `${id}-grid`;
+---
+
+<section
+  class={bordered ? "content-section" : undefined}
+  aria-labelledby={id}
+  data-book-shelf
+>
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">{eyebrow}</p>
+      <h2 id={id}>{title}</h2>
+    </div>
+    <p class="meta">{books.length} {books.length === 1 ? "book" : "books"}</p>
+  </div>
+  <div class="book-grid" id={gridId} data-book-grid>
+    {books.map((book) => (
+      <BookCard book={book} />
+    ))}
+  </div>
+  {books.length > 1 && (
+    <div class="book-shelf-actions" data-book-shelf-actions hidden>
+      <button
+        type="button"
+        class="social-action"
+        data-book-shelf-toggle
+        aria-expanded="false"
+        aria-controls={gridId}
+      >
+        View more
+      </button>
+    </div>
+  )}
+</section>
+
+<script>
+  const countColumns = (grid: HTMLElement): number => {
+    const tracks = getComputedStyle(grid)
+      .gridTemplateColumns
+      .trim()
+      .split(/\s+/)
+      .filter((track) => track && track !== "none");
+    return Math.max(1, tracks.length);
+  };
+
+  for (const shelf of document.querySelectorAll<HTMLElement>("[data-book-shelf]")) {
+    const grid = shelf.querySelector<HTMLElement>("[data-book-grid]");
+    const actions = shelf.querySelector<HTMLElement>("[data-book-shelf-actions]");
+    const toggle = shelf.querySelector<HTMLButtonElement>("[data-book-shelf-toggle]");
+    if (!grid || !actions || !toggle) continue;
+
+    const cards = [...grid.querySelectorAll<HTMLElement>("[data-book-card]")];
+    if (cards.length <= 1) continue;
+
+    let expanded = false;
+    const sync = () => {
+      const firstRowCount = countColumns(grid);
+      const hasOverflow = cards.length > firstRowCount;
+
+      if (!hasOverflow) {
+        expanded = false;
+      }
+
+      for (const [index, card] of cards.entries()) {
+        card.hidden = hasOverflow && !expanded && index >= firstRowCount;
+      }
+
+      actions.hidden = !hasOverflow;
+      toggle.setAttribute("aria-expanded", String(expanded));
+      toggle.textContent = expanded ? "Show less" : "View more";
+    };
+
+    sync();
+    toggle.addEventListener("click", () => {
+      expanded = !expanded;
+      sync();
+    });
+
+    if (typeof ResizeObserver !== "undefined") {
+      new ResizeObserver(() => sync()).observe(grid);
+    } else {
+      window.addEventListener("resize", sync);
+    }
+  }
+</script>
