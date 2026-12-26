@@ -49,7 +49,19 @@ for (const route of routes) {
     footerSocialLinks.map((link) => link.href),
     `Footer must contain only GitHub, LinkedIn, and X: ${path}`,
   );
-  if (route === "projects") assert.doesNotMatch(html, /No public repository is linked/);
+  if (route === "") {
+    const selectedWorkPos = html.indexOf('id="selected-work-title"');
+    const liveAppsPos = html.indexOf('id="live-apps-title"');
+    assert.ok(selectedWorkPos > -1 && liveAppsPos > selectedWorkPos, "Live apps section must appear below Selected Projects on Home.");
+    assert.ok(html.includes('href="https://flowforge.sonupatel.dev"'), "Home must link to FlowForge.");
+  }
+  if (route === "projects") {
+    assert.doesNotMatch(html, /No public repository is linked/);
+    assert.doesNotMatch(html, /\bOrgFlow\b/);
+    assert.ok(html.includes('id="live-apps-title"'), "Projects must include the Live apps section.");
+    assert.ok(html.includes('id="flowforge"'), "Projects must include the FlowForge project entry.");
+    assert.ok(html.includes('href="https://flowforge.sonupatel.dev"'), "Projects must link to FlowForge.");
+  }
   if (route === "journal") {
     assert.doesNotMatch(html, /Beyond the profile|Milestones from my work, education and writing|Published: Personal Finance Guide|Reading Statistics/);
     const sectionIds = [

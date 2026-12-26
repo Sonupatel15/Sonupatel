@@ -5,6 +5,7 @@ import {
   currentRole,
   educationHistory,
   experience,
+  liveApps,
   profile,
   projects,
   resume,
@@ -128,7 +129,7 @@ test("retains the analyzer project and uses the owner's simple PDF download labe
   assert.ok(!Object.hasOwn(resume, "versionNote"));
 });
 
-test("includes the Yuva Brigade, OrgFlow, and Indic Thought Forum projects with verified links", () => {
+test("includes the Yuva Brigade, FlowForge, and Indic Thought Forum projects with verified links", () => {
   const yuvaBrigade = projects.find((project) => project.id === "yuva-brigade-question-bank");
   assert.ok(yuvaBrigade);
   assert.ok(
@@ -143,11 +144,32 @@ test("includes the Yuva Brigade, OrgFlow, and Indic Thought Forum projects with 
     ],
   );
 
-  const orgflow = projects.find((project) => project.id === "orgflow");
-  assert.ok(orgflow);
-  assert.match(orgflow.summary, /Excalidraw or Miro/);
-  assert.ok(orgflow.technologies.includes("React Flow") && orgflow.technologies.includes("Three.js"));
-  assert.deepEqual(orgflow.links, []);
+  assert.equal(projects.find((project) => project.id === "orgflow"), undefined);
+  const flowforge = projects.find((project) => project.id === "flowforge");
+  assert.ok(flowforge);
+  assert.equal(flowforge.title, "FlowForge");
+  assert.match(flowforge.summary, /diagramming whiteboard/);
+  assert.ok(
+    flowforge.technologies.includes("React Flow") &&
+      flowforge.technologies.includes("Three.js") &&
+      flowforge.technologies.includes("IndexedDB") &&
+      flowforge.technologies.includes("Cloudflare Workers"),
+  );
+  assert.deepEqual(
+    flowforge.links.map((link) => [link.label, link.href, link.icon]),
+    [
+      ["Open FlowForge (flowforge.sonupatel.dev)", "https://flowforge.sonupatel.dev", "link"],
+      ["Repository", "https://github.com/Sonupatel15/flowforge", "github"],
+    ],
+  );
+
+  const flowforgeLive = liveApps.find((app) => app.projectId === "flowforge");
+  assert.ok(flowforgeLive);
+  assert.equal(flowforgeLive.title, "FlowForge");
+  assert.equal(flowforgeLive.domain, "flowforge.sonupatel.dev");
+  assert.equal(flowforgeLive.href, "https://flowforge.sonupatel.dev");
+  assert.equal(flowforgeLive.repositoryHref, "https://github.com/Sonupatel15/flowforge");
+  assert.equal(flowforgeLive.preview, "flowforge");
 
   const indicThoughtForum = projects.find((project) => project.id === "indic-thought-forum");
   assert.ok(indicThoughtForum);
