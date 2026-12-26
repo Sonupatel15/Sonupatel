@@ -552,6 +552,304 @@ h3 {
   margin-top: 0.25rem;
 }
 
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 12.25rem));
+  gap: 1.25rem;
+}
+
+.book-card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--card-bg);
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .book-card {
+    transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
+  }
+
+  .book-card:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.book-card:hover {
+  border-color: var(--accent);
+  background: var(--surface-hover);
+}
+
+.book-card-link {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  border-radius: inherit;
+}
+
+.book-card-link:hover {
+  text-decoration: none;
+}
+
+.book-card-link:hover .book-card-title {
+  text-decoration: underline;
+}
+
+.book-cover {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.book-cover--card {
+  aspect-ratio: 2 / 3;
+  border-bottom: 1px solid var(--border);
+}
+
+.book-cover--detail {
+  width: 100%;
+  max-width: 13.75rem;
+  aspect-ratio: 2 / 3;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+
+.book-cover img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.book-cover-fallback {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1.25rem;
+}
+
+.book-cover-fallback-title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.book-cover-fallback-author {
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--text-muted);
+}
+
+.book-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.875rem;
+}
+
+.book-shelf-actions {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 1.5rem;
+}
+
+.book-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.book-status {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+  background: var(--surface);
+  padding: 0.125rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.book-status--reading {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.book-card-title {
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.book-card-author {
+  font-size: 0.8125rem;
+}
+
+.book-progress {
+  display: grid;
+  gap: 0.375rem;
+  margin-top: 0.5rem;
+}
+
+.book-progress--detail {
+  max-width: 24rem;
+  margin-top: 1rem;
+}
+
+.book-progress-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+}
+
+.book-progress-track {
+  width: 100%;
+  height: 0.5rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.book-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+
+.book-progress-fill--indeterminate {
+  width: 25%;
+  opacity: 0.55;
+}
+
+.book-card-cta {
+  margin-top: auto;
+  padding-top: 0.25rem;
+  color: var(--accent);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.book-quotes {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.book-quote {
+  margin: 0;
+  border-left: 2px solid var(--border);
+  padding-left: 1rem;
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.book-back-nav {
+  margin-bottom: 2rem;
+}
+
+.book-detail-header,
+.book-detail-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: start;
+  gap: 3rem;
+}
+
+.book-detail-header {
+  padding-bottom: 3rem;
+}
+
+.book-detail-cover-col {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.book-detail-info {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.book-detail-author {
+  margin-top: 0;
+  color: var(--text-muted);
+}
+
+.book-detail-topics {
+  margin-top: 0.5rem;
+}
+
+.book-tracker {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.625rem;
+  background: var(--card-bg);
+  padding: 1.25rem;
+}
+
+.book-tracker .book-progress {
+  margin-top: 0;
+}
+
+.book-tracker-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+  font-size: 0.9375rem;
+}
+
+.book-tracker-details dd {
+  margin-top: 0.25rem;
+}
+
+.book-detail-section {
+  border-top: 1px solid var(--border);
+  padding-block: 3rem;
+}
+
+.book-detail-section-heading .eyebrow {
+  margin-bottom: 0.5rem;
+}
+
+.book-detail-section-heading .meta {
+  margin-top: 0.5rem;
+}
+
+.book-detail-section-body {
+  max-width: 45rem;
+}
+
+.book-concept-list {
+  gap: 0.875rem;
+  margin-top: 0;
+}
+
+.book-detail-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid var(--border);
+  padding-top: 2rem;
+}
+
 .post-list {
   margin-top: 1.5rem;
 }
@@ -1022,11 +1320,28 @@ a:hover {
   .contact-actions,
   .project-grid,
   .profile-grid,
+  .book-detail-header,
+  .book-detail-section,
+  .book-tracker-details,
   .skill-groups,
   .experience-row,
   .education-row,
   .project-detail {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .book-grid {
+    grid-template-columns: repeat(auto-fill, minmax(8.5rem, 11rem));
+    gap: 1rem;
+  }
+
+  .book-detail-header,
+  .book-detail-section {
+    gap: 1.5rem;
+  }
+
+  .book-cover--detail {
+    max-width: 10.5rem;
   }
 
   .hero {
