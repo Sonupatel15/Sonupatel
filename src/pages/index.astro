@@ -1,8 +1,9 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Icon from "@/components/Icon.astro";
+import LiveAppShowcase from "@/components/LiveAppShowcase.astro";
 import Portrait from "@/components/Portrait.astro";
-import { currentRole, featuredSocialLinks, profile, projects } from "@/content/profile";
+import { currentRole, featuredSocialLinks, liveApps, profile, projects } from "@/content/profile";
 ---
 
 <BaseLayout>
@@ -75,6 +76,13 @@ import { currentRole, featuredSocialLinks, profile, projects } from "@/content/p
         ))}
       </div>
     </section>
+
+    <LiveAppShowcase
+      apps={liveApps}
+      headingId="live-apps-title"
+      sectionClass="home-section container"
+      detailsBasePath="/projects/"
+    />
 
     <section class="contact-strip container" aria-labelledby="writing-title">
       <div>

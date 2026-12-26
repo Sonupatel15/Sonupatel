@@ -25,6 +25,22 @@ type Project = {
   links: { label: string; href: string; icon?: "github" | "link" }[];
 };
 
+export type LiveAppPreviewKind = "flowforge" | "browser";
+
+export type LiveApp = {
+  id: string;
+  projectId: string;
+  title: string;
+  tagline: string;
+  domain: string;
+  href: string;
+  repositoryHref?: string;
+  problem: string;
+  engineeringDetails: string[];
+  technologies: string[];
+  preview: LiveAppPreviewKind;
+};
+
 type SocialLink = {
   label: string;
   href: string;
@@ -261,22 +277,42 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "orgflow",
-    title: "OrgFlow",
-    category: "Visual canvas editor",
+    id: "flowforge",
+    title: "FlowForge",
+    category: "System design and workflow whiteboard",
     period: "Dec 2026",
     summary:
-      "A collaborative 2D and 3D visual canvas and graph editor, similar to Excalidraw or Miro, for building interactive diagrams and guided presentations.",
+      "A local-first 2D and 3D diagramming whiteboard for system design, org and role mapping, ER database schemas, and guided technical walkthroughs.",
     problem:
-      "Give end users a fast visual workspace to draw, organize, share, and present connected diagrams live in the browser.",
-    technologies: ["TypeScript", "React", "React Flow", "Three.js", "Zustand", "Express", "SQLite", "Zod"],
-    details: [
-      "Structured a pnpm monorepo with a React, Vite, and Zustand client, an Express and better-sqlite3 API in WAL mode with foreign-key cascades, and shared Zod schemas.",
-      "Built a 2D React Flow canvas with dagre auto-layout, custom node and edge editors, snapshot-based undo and redo, filtering, focus mode, and upstream path highlighting.",
-      "Implemented a debounced graph-diff sync engine that computes minimal ordered node and edge REST patches and reconciles live multi-tab edits over Server-Sent Events.",
-      "Added a lazy-loaded Three.js and react-force-graph-3d view, step-by-step fullscreen story presentations, view-only share links, and JSON, PNG, and SVG exports.",
+      "Engineering teams often split architecture diagrams, role workflows, and database schemas across heavy SaaS tools that require accounts, lock work into proprietary formats, and separate quick whiteboarding from structured design reviews. FlowForge solves this with a zero-backend browser workspace that stores unlimited sheets locally in IndexedDB while preserving portability across standard diagram formats.",
+    technologies: [
+      "TypeScript",
+      "React",
+      "React Flow",
+      "Three.js",
+      "Zustand",
+      "IndexedDB",
+      "Cloudflare Workers",
+      "Zod",
     ],
-    links: [],
+    details: [
+      "Architected a TypeScript pnpm monorepo with a React, Vite, React Flow, and Zustand web client, shared Zod validation schemas, an IndexedDB multi-sheet persistence layer with localStorage fallback and BroadcastChannel cross-tab sync, plus an optional Express and SQLite WAL-mode REST and SSE backend.",
+      "Built an extensible 2D graph editor with snapshot-based undo and redo, dagre auto-layout, 13 resizable node shapes, searchable cloud and infrastructure stencils (AWS, GCP, Azure, Cloudflare, Kubernetes, PostgreSQL, Redis, Kafka), freehand drawing, sketch mode, and a lazy-loaded Three.js WebGL 3D explain view.",
+      "Engineered graph analysis and review tooling including an I/O flow matrix, single-point-of-failure (SPOF) architecture health linter, live traffic flow simulation, version history checkpoints, and step-by-step presentation stories.",
+      "Implemented bidirectional Excalidraw, Draw.io, and Mermaid import and export, Docker Compose and OpenAPI architecture ingestion, compressed URL-hash state sharing, high-resolution PNG (up to 4x) and vector SVG exports, and static SPA deployment on Cloudflare Workers.",
+    ],
+    links: [
+      {
+        label: "Open FlowForge (flowforge.sonupatel.dev)",
+        href: "https://flowforge.sonupatel.dev",
+        icon: "link",
+      },
+      {
+        label: "Repository",
+        href: "https://github.com/Sonupatel15/flowforge",
+        icon: "github",
+      },
+    ],
   },
   {
     id: "indic-thought-forum",
@@ -396,6 +432,27 @@ export const projects: Project[] = [
         href: "https://github.com/Sonupatel15/departmental_store",
       },
     ],
+  },
+];
+
+export const liveApps: LiveApp[] = [
+  {
+    id: "flowforge-live",
+    projectId: "flowforge",
+    title: "FlowForge",
+    tagline: "Multi-sheet system design and workflow whiteboard",
+    domain: "flowforge.sonupatel.dev",
+    href: "https://flowforge.sonupatel.dev",
+    repositoryHref: "https://github.com/Sonupatel15/flowforge",
+    problem:
+      "Most architecture and workflow diagramming tools require accounts, paywall multi-sheet workspaces, or lock diagrams in proprietary formats. FlowForge runs entirely in the browser with local-first IndexedDB persistence so engineers can draft, analyze, and share system designs immediately without vendor lock-in.",
+    engineeringDetails: [
+      "Local-first multi-sheet persistence in IndexedDB with BroadcastChannel cross-tab sync and compressed URL-hash state sharing.",
+      "React Flow 2D canvas with dagre auto-layout, 13 resizable shapes, cloud stencils, and a lazy-loaded Three.js 3D explain view.",
+      "Built-in SPOF architecture health linter, I/O flow analysis, live traffic simulation, and bidirectional Mermaid, Excalidraw, and Draw.io interoperability.",
+    ],
+    technologies: ["TypeScript", "React", "React Flow", "Three.js", "Zustand", "IndexedDB", "Zod"],
+    preview: "flowforge",
   },
 ];
 

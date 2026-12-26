@@ -1,19 +1,27 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Icon from "@/components/Icon.astro";
-import { projects } from "@/content/profile";
+import LiveAppShowcase from "@/components/LiveAppShowcase.astro";
+import { liveApps, projects } from "@/content/profile";
 ---
 
 <BaseLayout
   title="Projects"
-  description="Projects by Sonupatel A L covering full-stack web applications, interactive graph tooling, backend services, microservices, distributed systems and data tooling."
+  description="Projects by Sonupatel A L covering full-stack web applications, interactive system design and workflow whiteboards, backend services, microservices, distributed systems and data tooling."
 >
   <main class="page container" id="main-content" tabindex="-1">
     <header class="page-header prose">
       <p class="eyebrow">Selected work</p>
       <h1>Projects</h1>
-      <p class="lead">Work in full-stack web applications, interactive graph tooling, backend services, microservices, distributed systems and data tooling.</p>
+      <p class="lead">Work in full-stack web applications, interactive system design and workflow whiteboards, backend services, microservices, distributed systems and data tooling.</p>
     </header>
+
+    <LiveAppShowcase
+      apps={liveApps}
+      headingId="live-apps-title"
+      sectionClass="content-section live-apps-section"
+      detailsBasePath=""
+    />
 
     <div class="project-list">
       {projects.map((project) => (
